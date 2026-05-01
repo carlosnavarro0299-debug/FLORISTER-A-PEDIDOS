@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 Pide tu Ramo — Floristería</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-oscuro: #1b4332;
+    --verde-medio: #2d6a4f;
+    --verde-claro: #52b788;
+    --verde-suave: #d8f3dc;
+    --rosa: #e63946;
+    --rosa-claro: #fff0f0;
+    --crema: #faf7f2;
+    --marron: #6b4226;
+    --gris: #6c757d;
+    --blanco: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--crema);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(82,183,136,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 85% 80%, rgba(230,57,70,0.06) 0%, transparent 50%);
+  }
+
+  /* Petals background decoration */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cellipse cx='30' cy='15' rx='8' ry='14' fill='%2352b788' opacity='0.04' transform='rotate(0 30 30)'/%3E%3Cellipse cx='30' cy='15' rx='8' ry='14' fill='%2352b788' opacity='0.04' transform='rotate(72 30 30)'/%3E%3Cellipse cx='30' cy='15' rx='8' ry='14' fill='%2352b788' opacity='0.04' transform='rotate(144 30 30)'/%3E%3Cellipse cx='30' cy='15' rx='8' ry='14' fill='%2352b788' opacity='0.04' transform='rotate(216 30 30)'/%3E%3Cellipse cx='30' cy='15' rx='8' ry='14' fill='%2352b788' opacity='0.04' transform='rotate(288 30 30)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    padding: 40px 20px 30px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .flower-icon {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 10px;
+    animation: bloom 1s ease both 0.3s;
+  }
+
+  @keyframes bloom {
+    from { transform: scale(0.3) rotate(-30deg); opacity: 0; }
+    to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .shop-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--verde-claro);
+    margin-bottom: 6px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--verde-oscuro);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .header p {
+    margin-top: 10px;
+    color: var(--gris);
+    font-size: 15px;
+    font-weight: 300;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--blanco);
+    border-radius: 20px;
+    box-shadow: 0 8px 40px rgba(27,67,50,0.10), 0 2px 8px rgba(27,67,50,0.06);
+    padding: 36px 32px;
+    animation: fadeUp 0.7s ease both 0.2s;
+    border: 1px solid rgba(82,183,136,0.15);
+  }
+
+  /* ── Section labels ── */
+  .section-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--verde-oscuro);
+    margin: 28px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label:first-of-type { margin-top: 0; }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--verde-suave), transparent);
+  }
+
+  /* ── Form fields ── */
+  .field {
+    margin-bottom: 18px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--verde-medio);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid #e8f5e9;
+    border-radius: 12px;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    color: #333;
+    background: #fafffe;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--verde-claro);
+    box-shadow: 0 0 0 4px rgba(82,183,136,0.12);
+    background: #fff;
+  }
+
+  textarea { resize: vertical; min-height: 80px; }
+
+  select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232d6a4f' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+  }
+
+  /* ── Payment chips ── */
+  .payment-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .payment-options input[type="radio"] { display: none; }
+
+  .payment-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border: 2px solid #e8f5e9;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gris);
+    transition: all 0.2s;
+    background: #fafffe;
+    user-select: none;
+  }
+
+  .payment-options input[type="radio"]:checked + .payment-chip {
+    border-color: var(--verde-claro);
+    background: var(--verde-suave);
+    color: var(--verde-oscuro);
+    box-shadow: 0 2px 8px rgba(82,183,136,0.25);
+  }
+
+  /* ── Submit button ── */
+  .btn-whatsapp {
+    width: 100%;
+    margin-top: 32px;
+    padding: 18px;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-family: 'Lato', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+    letter-spacing: 0.3px;
+  }
+
+  .btn-whatsapp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(37,211,102,0.45);
+  }
+
+  .btn-whatsapp:active { transform: translateY(0); }
+
+  .btn-whatsapp svg {
+    width: 26px; height: 26px;
+    fill: white;
+    flex-shrink: 0;
+  }
+
+  /* ── Error state ── */
+  input.error, select.error, textarea.error {
+    border-color: var(--rosa);
+    background: var(--rosa-claro);
+  }
+
+  .error-msg {
+    color: var(--rosa);
+    font-size: 12px;
+    margin-top: 4px;
+    display: none;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    margin-top: 28px;
+    color: var(--gris);
+    font-size: 13px;
+    font-weight: 300;
+    animation: fadeUp 0.7s ease both 0.4s;
+  }
+
+  .footer span {
+    color: var(--rosa);
+    font-size: 16px;
+  }
+
+  /* ── Success overlay ── */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(27,67,50,0.85);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .success-overlay.show { display: flex; }
+
+  .success-box {
+    background: white;
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+    max-width: 360px;
+    animation: bloom 0.4s ease;
+  }
+
+  .success-box .big-emoji { font-size: 64px; display: block; margin-bottom: 16px; }
+  .success-box h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--verde-oscuro);
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  .success-box p { color: var(--gris); font-size: 15px; line-height: 1.6; }
+
+  @media (max-width: 480px) {
+    .card { padding: 28px 20px; }
+    .header h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <div class="header">
+    <span class="flower-icon">🌸</span>
+    <p class="shop-name">Tu Floristería</p>
+    <h1>Haz tu Pedido</h1>
+    <p>Completa el formulario y te contactamos por WhatsApp</p>
+  </div>
+
+  <div class="card">
+
+    <!-- Sección 1: Remitente -->
+    <p class="section-label">👤 Quien Envía</p>
+
+    <div class="field">
+      <label for="remitente">Tu nombre completo *</label>
+      <input type="text" id="remitente" placeholder="Ej: María González" />
+      <p class="error-msg" id="err-remitente">Por favor ingresa tu nombre.</p>
+    </div>
+
+    <div class="field">
+      <label for="telefono">Tu WhatsApp *</label>
+      <input type="tel" id="telefono" placeholder="Ej: 3001234567" />
+      <p class="error-msg" id="err-telefono">Por favor ingresa tu número.</p>
+    </div>
+
+    <!-- Sección 2: Destinatario -->
+    <p class="section-label">💐 A Quién Va</p>
+
+    <div class="field">
+      <label for="destinatario">Nombre del destinatario *</label>
+      <input type="text" id="destinatario" placeholder="Ej: Carlos Pérez" />
+      <p class="error-msg" id="err-destinatario">Por favor ingresa el nombre del destinatario.</p>
+    </div>
+
+    <div class="field">
+      <label for="direccion">Dirección de entrega *</label>
+      <input type="text" id="direccion" placeholder="Ej: Calle 72 #15-30" />
+      <p class="error-msg" id="err-direccion">Por favor ingresa la dirección.</p>
+    </div>
+
+    <div class="field">
+      <label for="barrio-ciudad">Barrio / Ciudad *</label>
+      <input type="text" id="barrio-ciudad" placeholder="Ej: El Poblado, Medellín" />
+      <p class="error-msg" id="err-barrio-ciudad">Por favor ingresa el barrio y ciudad.</p>
+    </div>
+
+    <div class="field">
+      <label for="tel-destinatario">Número del destinatario *</label>
+      <input type="tel" id="tel-destinatario" placeholder="Ej: 3109876543" />
+      <p class="error-msg" id="err-tel-destinatario">Por favor ingresa el número del destinatario.</p>
+    </div>
+
+    <div class="field">
+      <label for="mensaje-tarjeta">Mensaje para la tarjeta (opcional)</label>
+      <textarea id="mensaje-tarjeta" placeholder="Ej: Feliz cumpleaños, te quiero mucho ❤️"></textarea>
+    </div>
+
+    <!-- Sección 3: Pedido -->
+    <p class="section-label">🌺 El Ramo</p>
+
+    <div class="field">
+      <label for="ramo">Tipo de ramo *</label>
+      <select id="ramo">
+        <option value="">— Selecciona un ramo —</option>
+        <option value="Ramo de Rosas Rojas x12 — $85.000">🌹 Ramo de Rosas Rojas x12 — $85.000</option>
+        <option value="Ramo de Rosas x24 colores a elección — $145.000">🌹 Ramo de Rosas x24 — $145.000</option>
+        <option value="Arreglo Mixto Primaveral — $120.000">🌸 Arreglo Mixto Primaveral — $120.000</option>
+        <option value="Girasoles x6 + Verdes — $65.000">🌻 Girasoles x6 + Verdes — $65.000</option>
+        <option value="Orquídeas Elegantes — $160.000">🪷 Orquídeas Elegantes — $160.000</option>
+        <option value="Ramo de Tulipanes x12 — $95.000">🌷 Ramo de Tulipanes x12 — $95.000</option>
+        <option value="Mini Bouquet Romántico — $45.000">💐 Mini Bouquet Romántico — $45.000</option>
+        <option value="Arreglo Corporativo — $200.000">🌿 Arreglo Corporativo — $200.000</option>
+        <option value="Ramo Personalizado (consultar precio)">✨ Ramo Personalizado (consultar precio)</option>
+      </select>
+      <p class="error-msg" id="err-ramo">Por favor selecciona un ramo.</p>
+    </div>
+
+    <!-- Sección 4: Pago -->
+    <p class="section-label">💳 Método de Pago</p>
+
+    <div class="field">
+      <div class="payment-options">
+        <label>
+          <input type="radio" name="pago" value="Nequi">
+          <span class="payment-chip">💜 Nequi</span>
+        </label>
+        <label>
+          <input type="radio" name="pago" value="Daviplata">
+          <span class="payment-chip">🔴 Daviplata</span>
+        </label>
+        <label>
+          <input type="radio" name="pago" value="Transferencia bancaria">
+          <span class="payment-chip">🏦 Transferencia</span>
+        </label>
+      </div>
+      <p class="error-msg" id="err-pago">Por favor selecciona un método de pago.</p>
+    </div>
+
+    <button class="btn-whatsapp" onclick="enviarPedido()">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Enviar Pedido por WhatsApp
+    </button>
+
+  </div>
+
+  <div class="footer">
+    Hecho con <span>♥</span> para nuestra comunidad floral
+  </div>
+
+</div>
+
+<!-- Success overlay -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <span class="big-emoji">🎉</span>
+    <h2>¡Pedido Enviado!</h2>
+    <p>Tu pedido fue enviado por WhatsApp. <br>Te contactaremos pronto para confirmar.</p>
+  </div>
+</div>
+
+<script>
+  // ── CONFIGURACIÓN — Cambia este número por el de tu floristería ──
+  const WHATSAPP_NUMBER = "573105656015"; // Número con código de país, sin + ni espacios
+
+  function enviarPedido() {
+    const remitente       = document.getElementById("remitente").value.trim();
+    const telefono        = document.getElementById("telefono").value.trim();
+    const destinatario    = document.getElementById("destinatario").value.trim();
+    const direccion       = document.getElementById("direccion").value.trim();
+    const barrioCiudad    = document.getElementById("barrio-ciudad").value.trim();
+    const telDestinatario = document.getElementById("tel-destinatario").value.trim();
+    const ramo            = document.getElementById("ramo").value;
+    const mensaje         = document.getElementById("mensaje-tarjeta").value.trim();
+    const pagoEl          = document.querySelector('input[name="pago"]:checked');
+    const pago            = pagoEl ? pagoEl.value : "";
+
+    // Reset errores
+    let valid = true;
+    const campos = [
+      { id: "remitente",        val: remitente,        errId: "err-remitente" },
+      { id: "telefono",         val: telefono,         errId: "err-telefono" },
+      { id: "destinatario",     val: destinatario,     errId: "err-destinatario" },
+      { id: "direccion",        val: direccion,        errId: "err-direccion" },
+      { id: "barrio-ciudad",    val: barrioCiudad,     errId: "err-barrio-ciudad" },
+      { id: "tel-destinatario", val: telDestinatario,  errId: "err-tel-destinatario" },
+      { id: "ramo",             val: ramo,             errId: "err-ramo" },
+    ];
+
+    campos.forEach(c => {
+      const el  = document.getElementById(c.id);
+      const err = document.getElementById(c.errId);
+      if (!c.val) {
+        el.classList.add("error");
+        err.style.display = "block";
+        valid = false;
+      } else {
+        el.classList.remove("error");
+        err.style.display = "none";
+      }
+    });
+
+    const errPago = document.getElementById("err-pago");
+    if (!pago) {
+      errPago.style.display = "block";
+      valid = false;
+    } else {
+      errPago.style.display = "none";
+    }
+
+    if (!valid) return;
+
+    // ── Construir el mensaje de WhatsApp ──
+    const now   = new Date();
+    const fecha = now.toLocaleDateString("es-CO", { day: "2-digit", month: "2-digit", year: "numeric" });
+    const hora  = now.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
+
+    const text = [
+      "🌸 *NUEVO PEDIDO DE FLORISTERÍA* 🌸",
+      "━━━━━━━━━━━━━━━━━━━━",
+      `🗓️ *Fecha:* ${fecha} — ${hora}`,
+      "",
+      "👤 *QUIEN ENVÍA*",
+      `• Nombre: ${remitente}`,
+      `• WhatsApp: ${telefono}`,
+      "",
+      "💐 *DESTINATARIO*",
+      `• Nombre: ${destinatario}`,
+      `• Teléfono: ${telDestinatario}`,
+      `• Dirección: ${direccion}`,
+      `• Barrio/Ciudad: ${barrioCiudad}`,
+      mensaje ? `• Tarjeta: "${mensaje}"` : "",
+      "",
+      "🌺 *PEDIDO*",
+      `• Ramo: ${ramo}`,
+      "",
+      "💳 *PAGO*",
+      `• Método: ${pago}`,
+      "",
+      "━━━━━━━━━━━━━━━━━━━━",
+      "✅ Por favor confirmar disponibilidad y tiempo de entrega.",
+    ].filter(line => line !== null && line !== undefined).join("\n");
+
+    const encoded = encodeURIComponent(text);
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+
+    // Mostrar éxito brevemente y abrir WhatsApp
+    const overlay = document.getElementById("successOverlay");
+    overlay.classList.add("show");
+    setTimeout(() => {
+      window.open(url, "_blank");
+      setTimeout(() => overlay.classList.remove("show"), 2000);
+    }, 800);
+  }
+
+  // Enter key en inputs activa el botón
+  document.querySelectorAll("input, select, textarea").forEach(el => {
+    el.addEventListener("keydown", e => {
+      if (e.key === "Enter" && el.tagName !== "TEXTAREA") enviarPedido();
+    });
+  });
+</script>
+</body>
+</html>
